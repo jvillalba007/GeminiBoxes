@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini - Ing. Javier Villalba</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --border-radius: 12px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 { text-align: center; font-weight: 300; letter-spacing: 2px; }
+
+        /* Cuadrícula de 4 elementos por fila */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(22%, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .image-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid #334155;
+            cursor: pointer;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .file-info {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            word-break: break-all;
+        }
+
+        /* Modal Estilo Elegante */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn {
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .comparison-container {
+            display: flex;
+            flex: 1;
+            justify-content: space-around;
+            align-items: center;
+            padding: 20px;
+            gap: 20px;
+            overflow: hidden;
+        }
+
+        .compare-box {
+            flex: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            height: 90%;
+        }
+
+        .compare-box img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border: 1px solid #444;
+            border-radius: 4px;
+        }
+
+        .label {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 800px) {
+            .grid-container { grid-template-columns: repeat(2, 1fr); }
+            .comparison-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Gemini Vision Detector</h2>
+
+    <div class="grid-container" id="gallery">
+        </div>
+
+    <div id="compareModal" class="modal">
+        <div class="modal-header">
+            <span id="modalTitle">Comparativa</span>
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="comparison-container">
+            <div class="compare-box">
+                <div class="label">Original</div>
+                <img id="imgOriginal" src="" alt="Original">
+            </div>
+            <div class="compare-box">
+                <div class="label">Resultado</div>
+                <img id="imgResult" src="" alt="Resultado">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const images = [
+            { original: 'set_image1.jpg', result: 'resultado_set_image1.png' },
+            { original: 'set_image2.webp', result: 'resultado_set_image2.png' },
+            { original: 'set_image3.jpg', result: 'resultado_set_image3.png' },
+            { original: 'set_image4.webp', result: 'resultado_set_image4.png' },
+            { original: 'set_image5.jpg', result: 'resultado_set_image5.png' },
+            { original: 'set_image6.jpeg', result: 'resultado_set_image6.png' },
+            { original: 'set_image7.webp', result: 'resultado_set_image7.png' }
+        ];
+
+        const gallery = document.getElementById('gallery');
+
+        images.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'image-card';
+            card.onclick = () => openCompare(item.original, item.result);
+            
+            card.innerHTML = `
+                <img src="${item.original}" alt="Preview ${index + 1}">
+                <div class="file-info">Set ${index + 1}</div>
+                <div style="font-size: 10px; margin-top:5px; color: #64748b;">Click para comparar</div>
+            `;
+            gallery.appendChild(card);
+        });
+
+        function openCompare(orig, res) {
+            document.getElementById('imgOriginal').src = orig;
+            document.getElementById('imgResult').src = res;
+            document.getElementById('compareModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Bloquear scroll
+        }
+
+        function closeModal() {
+            document.getElementById('compareModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cerrar con la tecla Esc
+        window.onkeydown = function(event) {
+            if (event.key === "Escape") closeModal();
+        }
+    </script>
+</body>
+</html>
